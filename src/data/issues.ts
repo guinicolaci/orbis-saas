@@ -29,26 +29,51 @@ export const STATUS_META: Record<
   { label: string; dotClass: string; order: number }
 > = {
   backlog: { label: "Backlog", dotClass: "bg-zinc-500", order: 0 },
-  in_progress: { label: "Em progresso", dotClass: "bg-indigo-400", order: 1 },
+  in_progress: { label: "Em progresso", dotClass: "bg-sky-400", order: 1 },
   in_review: { label: "Em revisão", dotClass: "bg-amber-400", order: 2 },
   done: { label: "Concluído", dotClass: "bg-emerald-400", order: 3 },
 };
 
 export const PRIORITY_META: Record<
   IssuePriority,
-  { label: string; badgeVariant: "rose" | "amber" | "indigo" | "outline" }
+  {
+    label: string;
+    badgeVariant: "rose" | "amber" | "indigo" | "outline";
+    dotClass: string;
+    textClass: string;
+  }
 > = {
-  urgent: { label: "Urgente", badgeVariant: "rose" },
-  high: { label: "Alta", badgeVariant: "amber" },
-  medium: { label: "Média", badgeVariant: "indigo" },
-  low: { label: "Baixa", badgeVariant: "outline" },
+  urgent: {
+    label: "Urgente",
+    badgeVariant: "rose",
+    dotClass: "bg-rose-400",
+    textClass: "text-rose-400",
+  },
+  high: {
+    label: "Alta",
+    badgeVariant: "amber",
+    dotClass: "bg-amber-400",
+    textClass: "text-amber-300",
+  },
+  medium: {
+    label: "Média",
+    badgeVariant: "indigo",
+    dotClass: "bg-sky-400",
+    textClass: "text-zinc-400",
+  },
+  low: {
+    label: "Baixa",
+    badgeVariant: "outline",
+    dotClass: "bg-zinc-500",
+    textClass: "text-zinc-500",
+  },
 };
 
 export const TEAM_MEMBERS = [
-  { name: "Guilherme N.", initials: "GN", color: "bg-indigo-500/20 text-indigo-300 border-indigo-500/30" },
-  { name: "Marina Costa", initials: "MC", color: "bg-emerald-500/20 text-emerald-300 border-emerald-500/30" },
-  { name: "Rafael Lima", initials: "RL", color: "bg-amber-500/20 text-amber-300 border-amber-500/30" },
-  { name: "Camila Alves", initials: "CA", color: "bg-sky-500/20 text-sky-300 border-sky-500/30" },
+  { name: "Guilherme N.", initials: "GN", color: "bg-zinc-800 text-zinc-200 border-zinc-700" },
+  { name: "Marina Costa", initials: "MC", color: "bg-zinc-800 text-zinc-200 border-zinc-700" },
+  { name: "Rafael Lima", initials: "RL", color: "bg-zinc-800 text-zinc-200 border-zinc-700" },
+  { name: "Camila Alves", initials: "CA", color: "bg-zinc-800 text-zinc-200 border-zinc-700" },
 ] as const;
 
 export const INITIAL_ISSUES: IssueItem[] = [
@@ -76,9 +101,9 @@ export const INITIAL_ISSUES: IssueItem[] = [
   },
   {
     id: "ORB-142",
-    title: "Migrar seletores do painel de faturamento para Radix + shadcn/ui",
+    title: "Padronizar navegação por teclado nos filtros e modais de cobrança",
     description:
-      "Padronizar acessibilidade de teclado (Esc, setas e foco visível) em todos os filtros e diálogos do workspace.",
+      "Garantir Esc, setas e foco visível consistentes em todos os filtros, tabelas e diálogos do painel financeiro.",
     status: "in_review",
     priority: "high",
     area: "Frontend",
@@ -91,7 +116,7 @@ export const INITIAL_ISSUES: IssueItem[] = [
         id: "c2",
         author: "Camila Alves",
         initials: "CA",
-        text: "Aprovado no review visual! Só ajustar contraste do foco no tema escuro.",
+        text: "Aprovado no review visual. Só ajustar o contraste do foco no modo escuro.",
         timeAgo: "há 25 min",
       },
     ],
@@ -112,9 +137,9 @@ export const INITIAL_ISSUES: IssueItem[] = [
   },
   {
     id: "ORB-144",
-    title: "Resumo automático de release notes com streaming LLM",
+    title: "Gerador de notas de release agrupadas por área a partir dos PRs",
     description:
-      "Agrupar PRs mergeados por área (Frontend, Backend, Infra) e gerar rascunho editável para o changelog.",
+      "Agrupar Pull Requests mergeados por squad (Frontend, Backend, Infra) e montar rascunho editável de changelog.",
     status: "in_progress",
     priority: "medium",
     area: "IA",
@@ -142,7 +167,7 @@ export const INITIAL_ISSUES: IssueItem[] = [
     id: "ORB-146",
     title: "Atalhos globais de teclado (C para nova issue, / para busca)",
     description:
-      "Facilitar triagem rápida no backlog sem tirar as mãos do teclado, inspirado no fluxo do Linear.",
+      "Agilizar triagem do backlog sem tirar as mãos do teclado, com suporte a busca instantânea por ID ou autor.",
     status: "done",
     priority: "medium",
     area: "Frontend",
@@ -156,7 +181,7 @@ export const INITIAL_ISSUES: IssueItem[] = [
     id: "ORB-147",
     title: "Exportação CSV e JSON de relatórios do ciclo atual",
     description:
-      "Permitir download filtrado das entregas por squad com soma de story points e lead time médio.",
+      "Permitir download filtrado das entregas por squad com soma de pontos e lead time médio.",
     status: "backlog",
     priority: "medium",
     area: "Frontend",
@@ -182,9 +207,9 @@ export const INITIAL_ISSUES: IssueItem[] = [
   },
   {
     id: "ORB-149",
-    title: "Tokens tipográficos e escala de espaçamento do Design System v2",
+    title: "Escala tipográfica e contraste WCAG AA das telas internas",
     description:
-      "Documentar variações de Card, Badge, Tabs e Dialog com contraste mínimo WCAG AA em superfícies zinc.",
+      "Revisar hierarquia de títulos, tabelas densas e estados de foco para leitura confortável em sessões longas.",
     status: "done",
     priority: "low",
     area: "Design",

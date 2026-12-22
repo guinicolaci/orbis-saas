@@ -19,31 +19,31 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 :root,
 .dark {
   color-scheme: dark;
-  --background: #09090b;
-  --foreground: #fafafa;
-  --card: #111114;
-  --card-foreground: #fafafa;
-  --popover: #111114;
-  --popover-foreground: #fafafa;
-  --primary: #fafafa;
-  --primary-foreground: #09090b;
-  --secondary: #1c1c21;
-  --secondary-foreground: #fafafa;
-  --muted: #18181c;
-  --muted-foreground: #a1a1aa;
-  --accent: #232329;
-  --accent-foreground: #fafafa;
+  --background: #0b0c0e;
+  --foreground: #f4f4f5;
+  --card: #121317;
+  --card-foreground: #f4f4f5;
+  --popover: #121317;
+  --popover-foreground: #f4f4f5;
+  --primary: #f4f4f5;
+  --primary-foreground: #0b0c0e;
+  --secondary: #191b20;
+  --secondary-foreground: #e4e4e7;
+  --muted: #15171c;
+  --muted-foreground: #8e939e;
+  --accent: #1d2026;
+  --accent-foreground: #f4f4f5;
   --destructive: #ef4444;
-  --border: #242429;
-  --input: #27272d;
-  --ring: #6366f1;
+  --border: #20232a;
+  --input: #262932;
+  --ring: #38bdf8;
 }
 
 .no-scrollbar::-webkit-scrollbar {

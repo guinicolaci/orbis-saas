@@ -127,7 +127,7 @@ export function Progress({
       className={cn("relative h-2 w-full overflow-hidden rounded-full bg-secondary", className)}
     >
       <ProgressPrimitive.Indicator
-        className="h-full w-full flex-1 bg-[#6366F1] transition-transform duration-300"
+        className="h-full w-full flex-1 bg-sky-400 transition-transform duration-300"
         style={{ transform: `translateX(-${100 - Math.min(100, Math.max(0, value))}%)` }}
       />
     </ProgressPrimitive.Root>

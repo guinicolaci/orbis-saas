@@ -1,20 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
 import {
-  Activity,
-  AlertCircle,
   ArrowRight,
   BarChart3,
   CheckCircle2,
   Circle,
-  Clock,
   FolderKanban,
-  Layers,
   ListTodo,
   MessageSquare,
   Plus,
   RotateCcw,
   Search,
-  Sparkles,
   Trash2,
 } from "lucide-react";
 import { Badge } from "./components/ui/badge";
@@ -219,13 +214,19 @@ export default function App() {
   return (
     <div className="flex min-h-screen bg-background text-foreground">
       {/* Left Sidebar (Desktop) */}
-      <aside className="hidden w-[248px] shrink-0 flex-col border-r border-border bg-[#0C0C0F] p-4 lg:flex">
-        <div className="flex items-center gap-2.5 px-1">
-          <div className="grid size-8 place-items-center rounded-lg border border-[#6366F1]/40 bg-[#6366F1]/15">
-            <span className="size-2.5 rounded-full bg-[#6366F1]" />
-          </div>
+      <aside className="hidden w-[236px] shrink-0 flex-col border-r border-border bg-[#0E0F12] p-4 lg:flex">
+        <div className="flex items-center gap-2.5 px-1.5">
+          <svg
+            viewBox="0 0 24 24"
+            className="size-6 shrink-0"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9" stroke="#F4F4F5" strokeWidth="1.75" />
+            <circle cx="12" cy="12" r="2.75" fill="#38BDF8" />
+          </svg>
           <div className="min-w-0">
-            <p className="truncate text-[14px] font-semibold tracking-[-0.01em]">
+            <p className="truncate text-[14px] font-semibold tracking-[-0.015em]">
               Orbis
             </p>
             <p className="truncate font-mono text-[11px] text-muted-foreground">
@@ -236,8 +237,8 @@ export default function App() {
 
         <Separator className="my-4" />
 
-        <nav className="space-y-1 text-[13px]" aria-label="Navegação do workspace">
-          <p className="px-2 pb-1 font-mono text-[10.5px] uppercase tracking-[0.08em] text-muted-foreground">
+        <nav className="space-y-0.5 text-[13px]" aria-label="Navegação do workspace">
+          <p className="px-2 pb-1.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-muted-foreground">
             Workspace
           </p>
           {[
@@ -252,10 +253,14 @@ export default function App() {
               className={`flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 font-medium transition-colors ${
                 activeTab === id
                   ? "bg-accent text-foreground"
-                  : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"
+                  : "text-muted-foreground hover:bg-accent/50 hover:text-foreground"
               }`}
             >
-              <Icon className="size-4 text-[#818CF8]" />
+              <Icon
+                className={`size-4 ${
+                  activeTab === id ? "text-foreground" : "text-muted-foreground"
+                }`}
+              />
               <span>{label}</span>
             </button>
           ))}
@@ -295,25 +300,21 @@ export default function App() {
           )}
         </div>
 
-        {/* Cycle Health Card */}
-        <div className="mt-auto pt-6">
-          <Card className="border-border bg-card/90">
-            <CardContent className="p-3.5">
-              <div className="flex items-center justify-between text-[12px]">
-                <span className="font-medium text-foreground">Ciclo 14</span>
-                <span className="font-mono text-[11px] text-[#A5B4FC]">
-                  {stats.pct}%
-                </span>
-              </div>
-              <Progress value={stats.pct} className="mt-2" />
-              <div className="mt-2.5 flex items-center justify-between font-mono text-[11px] text-muted-foreground">
-                <span>
-                  {stats.donePoints}/{stats.totalPoints} pts
-                </span>
-                <span>4 dias restantes</span>
-              </div>
-            </CardContent>
-          </Card>
+        {/* Cycle Health Footer */}
+        <div className="mt-auto border-t border-border pt-4">
+          <div className="flex items-center justify-between text-[12px]">
+            <span className="font-medium text-foreground">Ciclo 14</span>
+            <span className="font-mono text-[11px] tabular-nums text-sky-400">
+              {stats.pct}%
+            </span>
+          </div>
+          <Progress value={stats.pct} className="mt-2 h-1" />
+          <div className="mt-2 flex items-center justify-between font-mono text-[11px] text-muted-foreground">
+            <span>
+              {stats.donePoints}/{stats.totalPoints} pts
+            </span>
+            <span>4 dias restantes</span>
+          </div>
         </div>
       </aside>
 
@@ -323,18 +324,27 @@ export default function App() {
         <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur-md">
           <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
             <div className="flex items-center gap-2.5">
-              <div className="grid size-7 place-items-center rounded-md border border-[#6366F1]/40 bg-[#6366F1]/15 lg:hidden">
-                <span className="size-2 rounded-full bg-[#6366F1]" />
-              </div>
+              <svg
+                viewBox="0 0 24 24"
+                className="size-5 shrink-0 lg:hidden"
+                fill="none"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9" stroke="#F4F4F5" strokeWidth="1.75" />
+                <circle cx="12" cy="12" r="2.75" fill="#38BDF8" />
+              </svg>
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-[15px] font-semibold tracking-[-0.01em]">
+                  <h1 className="text-[15px] font-semibold tracking-[-0.015em]">
                     Ciclo 14 · Plataforma Core
                   </h1>
-                  <Badge variant="indigo">Ativo</Badge>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-emerald-400">
+                    <span className="size-1.5 rounded-full bg-emerald-400" />
+                    Ativo
+                  </span>
                 </div>
                 <p className="hidden text-[12px] text-muted-foreground sm:block">
-                  Sprint de entregas de confiabilidade, design system shadcn/ui e performance.
+                  Sprint de confiabilidade, permissões RBAC e performance da API.
                 </p>
               </div>
             </div>
@@ -479,68 +489,56 @@ export default function App() {
         </header>
 
         <main className="mx-auto w-full max-w-[1320px] flex-1 space-y-5 p-4 sm:p-6">
-          {/* KPI Summary Strip */}
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <Card>
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between text-[12px] text-muted-foreground">
-                  <span>Progresso do Ciclo</span>
-                  <Activity className="size-3.5 text-[#818CF8]" />
-                </div>
-                <p className="mt-2 font-mono text-[22px] font-semibold tabular-nums">
+          {/* Unified Hairline Cycle Summary Strip */}
+          <div className="grid grid-cols-2 divide-y divide-border overflow-hidden rounded-lg border border-border bg-[#0F1014] sm:divide-x sm:divide-y-0 lg:grid-cols-4">
+            <div className="px-4 py-3">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="text-[12px] text-muted-foreground">Progresso do ciclo</span>
+                <span className="font-mono text-[14px] font-semibold tabular-nums text-foreground">
                   {stats.pct}%
-                </p>
-                <Progress value={stats.pct} className="mt-2 h-1.5" />
-              </CardContent>
-            </Card>
+                </span>
+              </div>
+              <Progress value={stats.pct} className="mt-2.5 h-1" />
+            </div>
 
-            <Card>
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between text-[12px] text-muted-foreground">
-                  <span>Em Progresso</span>
-                  <Clock className="size-3.5 text-indigo-400" />
-                </div>
-                <p className="mt-2 font-mono text-[22px] font-semibold tabular-nums">
+            <div className="px-4 py-3">
+              <span className="text-[12px] text-muted-foreground">Em progresso</span>
+              <div className="mt-1 flex items-baseline gap-2">
+                <span className="font-mono text-[18px] font-semibold tabular-nums text-foreground">
                   {stats.inProgress}
-                </p>
-                <p className="mt-1 text-[11.5px] text-muted-foreground">
-                  {stats.inReview} aguardando review
-                </p>
-              </CardContent>
-            </Card>
+                </span>
+                <span className="text-[11.5px] text-muted-foreground">
+                  · {stats.inReview} em revisão
+                </span>
+              </div>
+            </div>
 
-            <Card>
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between text-[12px] text-muted-foreground">
-                  <span>Pontos Entregues</span>
-                  <CheckCircle2 className="size-3.5 text-emerald-400" />
-                </div>
-                <p className="mt-2 font-mono text-[22px] font-semibold tabular-nums">
+            <div className="px-4 py-3">
+              <span className="text-[12px] text-muted-foreground">Pontos entregues</span>
+              <div className="mt-1 flex items-baseline gap-2">
+                <span className="font-mono text-[18px] font-semibold tabular-nums text-foreground">
                   {stats.donePoints}
                   <span className="text-[13px] font-normal text-muted-foreground">
                     /{stats.totalPoints}
                   </span>
-                </p>
-                <p className="mt-1 text-[11.5px] text-emerald-400">
-                  +14% vs ciclo anterior
-                </p>
-              </CardContent>
-            </Card>
+                </span>
+                <span className="font-mono text-[11px] text-emerald-400">
+                  +14% vs anterior
+                </span>
+              </div>
+            </div>
 
-            <Card>
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between text-[12px] text-muted-foreground">
-                  <span>Urgentes Abertas</span>
-                  <AlertCircle className="size-3.5 text-rose-400" />
-                </div>
-                <p className="mt-2 font-mono text-[22px] font-semibold tabular-nums">
+            <div className="px-4 py-3">
+              <span className="text-[12px] text-muted-foreground">Urgentes abertas</span>
+              <div className="mt-1 flex items-baseline gap-2">
+                <span className="font-mono text-[18px] font-semibold tabular-nums text-rose-400">
                   {stats.urgentOpen}
-                </p>
-                <p className="mt-1 text-[11.5px] text-muted-foreground">
-                  SLA alvo: &lt; 24h
-                </p>
-              </CardContent>
-            </Card>
+                </span>
+                <span className="font-mono text-[11px] text-muted-foreground">
+                  SLA &lt; 24h
+                </span>
+              </div>
+            </div>
           </div>
 
           {/* Search, Priority Filters & View Tabs */}
@@ -600,9 +598,9 @@ export default function App() {
                   return (
                     <div
                       key={status}
-                      className="flex flex-col rounded-xl border border-border bg-[#0D0D10] p-3"
+                      className="flex flex-col"
                     >
-                      <div className="mb-3 flex items-center justify-between px-1">
+                      <div className="mb-3 flex items-center justify-between border-b border-border pb-2.5 px-0.5">
                         <div className="flex items-center gap-2">
                           <span
                             className={`size-2 rounded-full ${STATUS_META[status].dotClass}`}
@@ -624,32 +622,34 @@ export default function App() {
                           <Card
                             key={issue.id}
                             onClick={() => setSelectedId(issue.id)}
-                            className="group cursor-pointer border-border bg-card transition-colors hover:border-zinc-700"
+                            className="group cursor-pointer rounded-lg border-border bg-card transition-colors hover:border-zinc-700"
                           >
                             <CardContent className="p-3.5">
                               <div className="flex items-center justify-between gap-2">
                                 <span className="font-mono text-[11px] text-muted-foreground">
                                   {issue.id}
                                 </span>
-                                <Badge
-                                  variant={PRIORITY_META[issue.priority].badgeVariant}
+                                <span
+                                  className={`inline-flex items-center gap-1.5 font-mono text-[11px] ${PRIORITY_META[issue.priority].textClass}`}
                                 >
+                                  <span
+                                    className={`size-1.5 rounded-full ${PRIORITY_META[issue.priority].dotClass}`}
+                                  />
                                   {PRIORITY_META[issue.priority].label}
-                                </Badge>
+                                </span>
                               </div>
 
                               <p className="mt-2 text-[13.5px] font-medium leading-snug text-foreground">
                                 {issue.title}
                               </p>
 
-                              <div className="mt-3 flex items-center justify-between gap-2">
-                                <div className="flex items-center gap-1.5">
-                                  <Badge variant="outline">{issue.area}</Badge>
-                                  <span className="font-mono text-[11px] text-muted-foreground">
-                                    {issue.points}p
-                                  </span>
+                              <div className="mt-3 flex items-center justify-between gap-2 border-t border-border/60 pt-2.5">
+                                <div className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
+                                  <span>{issue.area}</span>
+                                  <span className="text-zinc-700">·</span>
+                                  <span>{issue.points}p</span>
                                   {issue.comments.length > 0 && (
-                                    <span className="inline-flex items-center gap-0.5 font-mono text-[11px] text-muted-foreground">
+                                    <span className="inline-flex items-center gap-0.5">
                                       <MessageSquare className="size-3" />
                                       {issue.comments.length}
                                     </span>
@@ -668,7 +668,7 @@ export default function App() {
                                         nextStatusOf(issue.status)
                                       );
                                     }}
-                                    className="grid size-6 cursor-pointer place-items-center rounded-md border border-border bg-secondary/70 text-muted-foreground transition-colors hover:border-[#6366F1] hover:text-foreground"
+                                    className="grid size-6 cursor-pointer place-items-center rounded-md border border-border bg-secondary/60 text-muted-foreground transition-colors hover:border-zinc-600 hover:text-foreground"
                                   >
                                     <ArrowRight className="size-3" />
                                   </button>
@@ -782,12 +782,9 @@ export default function App() {
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
                 <Card className="lg:col-span-7">
                   <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <Sparkles className="size-4 text-[#818CF8]" />
-                      Burndown do Ciclo 14
-                    </CardTitle>
+                    <CardTitle>Burndown do Ciclo 14</CardTitle>
                     <CardDescription>
-                      Story points restantes (linha índigo) vs ritmo ideal (tracejada).
+                      Pontos restantes (linha azul) comparados ao ritmo ideal (tracejada).
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
@@ -832,15 +829,15 @@ export default function App() {
                           })
                           .join(" ")}
                         fill="none"
-                        stroke="#6366F1"
-                        strokeWidth="2.5"
+                        stroke="#38BDF8"
+                        strokeWidth="2.25"
                         strokeLinecap="round"
                       />
                       {burndown.actual.map((v, i) => {
                         const x = 28 + (i / (burndown.days.length - 1)) * 516;
                         const y = 18 + 168 * (1 - v / burndown.start);
                         return (
-                          <circle key={i} cx={x} cy={y} r="3.5" fill="#818CF8" />
+                          <circle key={i} cx={x} cy={y} r="3" fill="#38BDF8" />
                         );
                       })}
                       {burndown.days.map((d, i) => (
@@ -862,12 +859,9 @@ export default function App() {
 
                 <Card className="lg:col-span-5">
                   <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <Layers className="size-4 text-emerald-400" />
-                      Distribuição por Área
-                    </CardTitle>
+                    <CardTitle>Distribuição por Área</CardTitle>
                     <CardDescription>
-                      Story points alocados e concluídos no ciclo atual.
+                      Pontos alocados e concluídos no ciclo atual.
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-3.5">
